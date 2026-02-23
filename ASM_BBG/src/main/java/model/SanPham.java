@@ -70,11 +70,11 @@ public class SanPham {
             }
             System.out.println("Sai định dạng!");
         }
-        System.out.println("Nhap ten san pham: ");
+        System.out.println("Nhập tên sản phẩm: ");
         tenSP = sc.nextLine();
-        System.out.println("Nhap don gia: ");
+        System.out.println("Nhập đơn giá: ");
         donGia = sc.nextDouble();
-        System.out.println("Nhap so luong: ");
+        System.out.println("Nhập số lượng: ");
         soLuong = sc.nextInt();
     }
 //Y2
@@ -104,5 +104,4 @@ public class SanPham {
         System.out.print("Số lượng mới: ");
         soLuong = Integer.parseInt(sc.nextLine());
     }
-
 }

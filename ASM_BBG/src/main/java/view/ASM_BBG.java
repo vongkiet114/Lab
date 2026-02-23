@@ -4,7 +4,6 @@
 
 package view;
 
-import model.SanPham;
 import service.serviceSanpham;
 import java.util.Scanner;
 
