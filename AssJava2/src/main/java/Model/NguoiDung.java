@@ -4,6 +4,9 @@
  */
 package Model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author ASUS
@@ -84,5 +87,11 @@ public class NguoiDung {
         System.out.println("Số điện thoại: " + soDienThoai);
         System.out.println("Địa chỉ: " + diaChi);
         System.out.println("Email: " + email);
+    }
+    private List<NhaTro> danhSachNhaTro = new ArrayList<>(); // Quan hệ 1-N
+
+    // Thêm hàm để add nhà trọ cho người dùng này
+    public void themNhaTroSohuu(NhaTro nt) {
+        this.danhSachNhaTro.add(nt);
     }
 }

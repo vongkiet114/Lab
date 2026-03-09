@@ -1,10 +1,11 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
-
 package java1.assjava2;
+
 import Service.qlnt;
 import java.util.Scanner;
+
 /**
  *
  * @author ASUS
@@ -26,10 +27,18 @@ public class AssJava2 {
             System.out.println("6. Hiển thị nhà trọ");
             System.out.println("7. Sửa nhà trọ");
             System.out.println("8. Xóa nhà trọ");
+            System.out.println("9. Hiển thị các phòng ĐANG TRỐNG");
             System.out.println("0. Thoát");
 
             System.out.print("Chọn chức năng: ");
-            int chon = Integer.parseInt(sc.nextLine());
+            int chon = -1; // Khởi tạo giá trị mặc định
+
+            try {
+                chon = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("❌ Lỗi: Bạn phải nhập một số nguyên! Vui lòng chọn lại.");
+                continue;
+            }
 
             switch (chon) {
 
@@ -63,6 +72,10 @@ public class AssJava2 {
 
                 case 8:
                     service.xoaNhaTro();
+                    break;
+
+                case 9:
+                    service.hienThiPhongTrong();
                     break;
 
                 case 0:

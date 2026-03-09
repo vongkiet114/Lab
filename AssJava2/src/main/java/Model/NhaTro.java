@@ -17,6 +17,7 @@ public class NhaTro {
     private String moTa;
     private String nguoiDangTin;
     private String nguoiLienHe;
+    private TrangThaiPhong trangThai = TrangThaiPhong.TRONG;
 
     public NhaTro() {
     }
@@ -96,6 +97,14 @@ public class NhaTro {
         this.nguoiLienHe = nguoiLienHe;
     }
     
+    public TrangThaiPhong getTrangThai() {
+        return trangThai;
+    }
+
+    public void setTrangThai(TrangThaiPhong trangThai) {
+        this.trangThai = trangThai;
+    }
+    
     public void inThongTin(){
         System.out.println("------------------------");
         System.out.println("Mã nhà trọ: " + ma);
@@ -106,5 +115,7 @@ public class NhaTro {
         System.out.println("Mô tả phòng: " + moTa);
         System.out.println("Người đăng tin: " + nguoiDangTin);
         System.out.println("Người liên hệ: " + nguoiLienHe);
+        System.out.println("Trạng thái: " + trangThai.getttphong());
     }
 }
+

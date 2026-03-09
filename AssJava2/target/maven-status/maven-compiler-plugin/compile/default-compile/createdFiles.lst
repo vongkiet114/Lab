@@ -1,4 +1,6 @@
 Model\NguoiDung.class
+Exception\TrungMaException.class
 Model\NhaTro.class
 java1\assjava2\AssJava2.class
 Service\qlnt.class
+Model\TrangThaiPhong.class
