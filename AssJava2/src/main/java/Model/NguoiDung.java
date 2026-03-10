@@ -87,6 +87,16 @@ public class NguoiDung {
         System.out.println("Số điện thoại: " + soDienThoai);
         System.out.println("Địa chỉ: " + diaChi);
         System.out.println("Email: " + email);
+        System.out.print("🏡 Các nhà trọ đang quản lý: ");
+        if (danhSachNhaTro.isEmpty()) {
+            System.out.println("Chưa có nhà trọ nào.");
+        } else {
+            System.out.println();
+            for (NhaTro nt : danhSachNhaTro) {
+                // In lùi vào 1 chút cho đẹp, hiển thị Mã và Loại hình nhà trọ
+                System.out.println("   - Mã: " + nt.getMa() + " | Loại: " + nt.getLoaiHinh() + " | Trạng thái: " + nt.getTrangThai().getttphong());
+            }
+        }
     }
     private List<NhaTro> danhSachNhaTro = new ArrayList<>(); // Quan hệ 1-N
 

@@ -4,11 +4,13 @@
  */
 package Service;
 
-import java.util.ArrayList;
+import Exception.TrungMaException;
 import java.util.Scanner;
 import Model.NguoiDung;
 import Model.NhaTro;
 import Model.TrangThaiPhong;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -16,250 +18,248 @@ import Model.TrangThaiPhong;
  */
 public class qlnt {
 
-    ArrayList<NguoiDung> dsNguoiDung = new ArrayList<>();
-    ArrayList<NhaTro> dsNhaTro = new ArrayList<>();
+    Map<String, NguoiDung> mapNguoiDung = new HashMap<>();
+    Map<String, NhaTro> mapNhaTro = new HashMap<>();
     Scanner sc = new Scanner(System.in);
 
     // ================= NGUOI DUNG =================
     public void themNguoiDung() {
-
         System.out.print("Nhập mã: ");
-        String ma = sc.nextLine();
+        String ma = sc.nextLine().toLowerCase(); // Chuyển về chữ thường để không phân biệt hoa thường
 
-        for (NguoiDung nd : dsNguoiDung) {
-            if (nd.getMa().equalsIgnoreCase(ma)) {
-                System.out.println("Mã đã tồn tại!");
-                return;
+        try {
+            // KIỂM TRA TRÙNG MÃ BẰNG EXCEPTION
+            if (mapNguoiDung.containsKey(ma)) {
+                throw new TrungMaException("❌ Lỗi: Mã người dùng đã tồn tại!");
             }
+
+            NguoiDung nd = new NguoiDung();
+            nd.setMa(ma);
+
+            System.out.print("Tên: ");
+            nd.setTen(sc.nextLine());
+
+            System.out.print("Giới tính (Nam/Nữ): ");
+            nd.setGioiTinh(nhapGioiTinh());
+
+            System.out.print("SĐT: ");
+            nd.setSoDienThoai(nhapSoDienThoai());
+
+            System.out.print("Địa chỉ: ");
+            nd.setDiaChi(sc.nextLine());
+
+            System.out.print("Email: ");
+            nd.setEmail(nhapEmail());
+
+            // Lưu vào Map
+            mapNguoiDung.put(ma, nd);
+            System.out.println("✅ Thêm thành công!");
+
+        } catch (TrungMaException e) {
+            System.out.println(e.getMessage());
         }
-
-        NguoiDung nd = new NguoiDung();
-
-        nd.setMa(ma);
-
-        System.out.print("Tên: ");
-        nd.setTen(sc.nextLine());
-
-        System.out.print("Giới tính (Nam/Nữ): ");
-        nd.setGioiTinh(nhapGioiTinh());
-
-        System.out.print("SĐT: ");
-        nd.setSoDienThoai(nhapSoDienThoai());
-
-        System.out.print("Địa chỉ: ");
-        nd.setDiaChi(sc.nextLine());
-
-        System.out.print("Email: ");
-        nd.setEmail(nhapEmail());
-
-        dsNguoiDung.add(nd);
-
-        System.out.println("Thêm thành công!");
     }
 
     public void hienThiNguoiDung() {
-
-        if (dsNguoiDung.isEmpty()) {
+        if (mapNguoiDung.isEmpty()) {
             System.out.println("Danh sách rỗng!");
             return;
         }
-
-        for (NguoiDung nd : dsNguoiDung) {
+        for (NguoiDung nd : mapNguoiDung.values()) {
             nd.inThongTin();
         }
     }
 
     public void suaNguoiDung() {
-
         System.out.print("Nhập mã cần sửa: ");
-        String ma = sc.nextLine();
+        String ma = sc.nextLine().toLowerCase();
 
-        for (NguoiDung nd : dsNguoiDung) {
+        // Tìm kiếm cực nhanh bằng Map
+        if (mapNguoiDung.containsKey(ma)) {
+            NguoiDung nd = mapNguoiDung.get(ma);
 
-            if (nd.getMa().equalsIgnoreCase(ma)) {
+            System.out.print("Tên mới: ");
+            nd.setTen(sc.nextLine());
 
-                System.out.print("Tên mới: ");
-                nd.setTen(sc.nextLine());
+            System.out.print("Giới tính mới (Nam/Nữ): ");
+            nd.setGioiTinh(nhapGioiTinh());
 
-                System.out.print("Giới tính mới (Nam/Nữ): ");
-                nd.setGioiTinh(nhapGioiTinh());
+            System.out.print("SĐT mới: ");
+            nd.setSoDienThoai(nhapSoDienThoai());
 
-                System.out.print("SĐT mới: ");
-                nd.setSoDienThoai(nhapSoDienThoai());
+            System.out.print("Địa chỉ mới: ");
+            nd.setDiaChi(sc.nextLine());
 
-                System.out.print("Địa chỉ mới: ");
-                nd.setDiaChi(sc.nextLine());
+            System.out.print("Email mới: ");
+            nd.setEmail(nhapEmail());
 
-                System.out.print("Email mới: ");
-                nd.setEmail(nhapEmail());
-
-                System.out.println("Sửa thành công!");
-                return;
-            }
+            System.out.println("✅ Sửa thành công!");
+        } else {
+            System.out.println("❌ Không tìm thấy!");
         }
-
-        System.out.println("Không tìm thấy!");
     }
 
     public void xoaNguoiDung() {
-
         System.out.print("Nhập mã cần xóa: ");
-        String ma = sc.nextLine();
+        String ma = sc.nextLine().toLowerCase();
 
-        for (int i = 0; i < dsNguoiDung.size(); i++) {
-
-            if (dsNguoiDung.get(i).getMa().equalsIgnoreCase(ma)) {
-
-                dsNguoiDung.remove(i);
-                System.out.println("Xóa thành công!");
-                return;
-            }
+        // Xóa bằng Map không cần dùng vòng lặp for
+        if (mapNguoiDung.remove(ma) != null) {
+            System.out.println("✅ Xóa thành công!");
+        } else {
+            System.out.println("❌ Không tìm thấy!");
         }
-
-        System.out.println("Không tìm thấy!");
     }
 
     // ================= NHA TRO =================
     public void themNhaTro() {
-
         System.out.print("Nhập mã nhà trọ: ");
-        String ma = sc.nextLine();
+        String ma = sc.nextLine().toLowerCase();
 
-        for (NhaTro nt : dsNhaTro) {
-            if (nt.getMa().equalsIgnoreCase(ma)) {
-                System.out.println("Mã đã tồn tại!");
-                return;
-            }
-        }
-
-        NhaTro nt = new NhaTro();
-
-        nt.setMa(ma);
-
-        System.out.print("Loại hình: ");
-        nt.setLoaiHinh(sc.nextLine());
-
-        System.out.print("Diện tích: ");
-        nt.setDienTich(sc.nextLine());
-
-        System.out.print("Giá phòng: ");
-        nt.setGiaPhong(sc.nextLine());
-
-        System.out.print("Địa chỉ: ");
-        nt.setDiaChi(sc.nextLine());
-
-        System.out.print("Mô tả: ");
-        nt.setMoTa(sc.nextLine());
-
-        System.out.print("Người đăng tin: ");
-        nt.setNguoiDangTin(sc.nextLine());
-
-        System.out.print("Người liên hệ: ");
-        nt.setNguoiLienHe(sc.nextLine());
-
-        System.out.print("Tình trạng phòng (1 - Trống, 2 - Đã thuê): ");
         try {
-            int chonTT = Integer.parseInt(sc.nextLine());
-            if (chonTT == 2) {
-                nt.setTrangThai(TrangThaiPhong.DA_THUE);
+            // KIỂM TRA TRÙNG MÃ BẰNG EXCEPTION
+            if (mapNhaTro.containsKey(ma)) {
+                throw new TrungMaException("❌ Lỗi: Mã nhà trọ đã tồn tại!");
+            }
+
+            NhaTro nt = new NhaTro();
+            nt.setMa(ma);
+
+            System.out.print("Loại hình: ");
+            nt.setLoaiHinh(sc.nextLine());
+
+            System.out.print("Diện tích: ");
+            nt.setDienTich(sc.nextLine());
+
+            System.out.print("Giá phòng: ");
+            nt.setGiaPhong(sc.nextLine());
+
+            System.out.print("Địa chỉ: ");
+            nt.setDiaChi(sc.nextLine());
+
+            System.out.print("Mô tả: ");
+            nt.setMoTa(sc.nextLine());
+
+            System.out.print("Mã Người đăng tin (Mã người dùng): ");
+            String maNguoiDang = sc.nextLine().toLowerCase();
+            nt.setNguoiDangTin(maNguoiDang);
+
+            // LIÊN KẾT 1-N: Thêm nhà trọ này vào danh sách của Người Dùng
+            if (mapNguoiDung.containsKey(maNguoiDang)) {
+                mapNguoiDung.get(maNguoiDang).themNhaTroSohuu(nt);
             } else {
+                System.out.println("⚠️ Cảnh báo: Mã người dùng này chưa có trong hệ thống!");
+            }
+
+            System.out.print("Tình trạng phòng (1 - Trống, 2 - Đã thuê): ");
+            try {
+                int chonTT = Integer.parseInt(sc.nextLine());
+                if (chonTT == 2) {
+                    nt.setTrangThai(TrangThaiPhong.DA_THUE);
+                } else {
+                    nt.setTrangThai(TrangThaiPhong.TRONG);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Nhập sai định dạng số! Tự động set trạng thái là TRỐNG.");
                 nt.setTrangThai(TrangThaiPhong.TRONG);
             }
-        } catch (NumberFormatException e) {
-            System.out.println("Nhập sai định dạng số! Tự động set trạng thái là TRỐNG.");
-            nt.setTrangThai(TrangThaiPhong.TRONG);
+
+            mapNhaTro.put(ma, nt);
+            System.out.println("✅ Thêm thành công!");
+
+        } catch (TrungMaException e) {
+            System.out.println(e.getMessage());
         }
-
-        dsNhaTro.add(nt);
-
-        System.out.println("Thêm thành công!");
     }
 
     public void hienThiNhaTro() {
-
-        if (dsNhaTro.isEmpty()) {
+        if (mapNhaTro.isEmpty()) {
             System.out.println("Danh sách rỗng!");
             return;
         }
-
-        for (NhaTro nt : dsNhaTro) {
+        for (NhaTro nt : mapNhaTro.values()) {
             nt.inThongTin();
         }
     }
 
     public void suaNhaTro() {
-
         System.out.print("Nhập mã cần sửa: ");
-        String ma = sc.nextLine();
+        String ma = sc.nextLine().toLowerCase();
 
-        for (NhaTro nt : dsNhaTro) {
+        if (mapNhaTro.containsKey(ma)) {
+            NhaTro nt = mapNhaTro.get(ma);
 
-            if (nt.getMa().equalsIgnoreCase(ma)) {
+            System.out.print("Loại hình mới: ");
+            nt.setLoaiHinh(sc.nextLine());
 
-                System.out.print("Loại hình mới: ");
-                nt.setLoaiHinh(sc.nextLine());
+            System.out.print("Diện tích mới: ");
+            nt.setDienTich(sc.nextLine());
 
-                System.out.print("Diện tích mới: ");
-                nt.setDienTich(sc.nextLine());
+            System.out.print("Giá phòng mới: ");
+            nt.setGiaPhong(sc.nextLine());
 
-                System.out.print("Giá phòng mới: ");
-                nt.setGiaPhong(sc.nextLine());
+            System.out.print("Địa chỉ mới: ");
+            nt.setDiaChi(sc.nextLine());
 
-                System.out.print("Địa chỉ mới: ");
-                nt.setDiaChi(sc.nextLine());
+            System.out.print("Mô tả mới: ");
+            nt.setMoTa(sc.nextLine());
 
-                System.out.print("Mô tả mới: ");
-                nt.setMoTa(sc.nextLine());
+            System.out.print("Người đăng tin mới: ");
+            nt.setNguoiDangTin(sc.nextLine());
 
-                System.out.print("Người đăng tin mới: ");
-                nt.setNguoiDangTin(sc.nextLine());
+            System.out.print("Người liên hệ mới: ");
+            nt.setNguoiLienHe(sc.nextLine());
 
-                System.out.print("Người liên hệ mới: ");
-                nt.setNguoiLienHe(sc.nextLine());
-
-                System.out.print("Tình trạng phòng mới (1 - Trống, 2 - Đã thuê): ");
-                try {
-                    int chonTT = Integer.parseInt(sc.nextLine());
-                    if (chonTT == 2) {
-                        nt.setTrangThai(TrangThaiPhong.DA_THUE);
-                    } else if (chonTT == 1) {
-                        nt.setTrangThai(TrangThaiPhong.TRONG);
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("Nhập sai định dạng! Giữ nguyên trạng thái cũ.");
+            System.out.print("Tình trạng phòng mới (1 - Trống, 2 - Đã thuê): ");
+            try {
+                int chonTT = Integer.parseInt(sc.nextLine());
+                if (chonTT == 2) {
+                    nt.setTrangThai(TrangThaiPhong.DA_THUE);
+                } else if (chonTT == 1) {
+                    nt.setTrangThai(TrangThaiPhong.TRONG);
                 }
-
-                System.out.println("Sửa thành công!");
-                return;
+            } catch (NumberFormatException e) {
+                System.out.println("Nhập sai định dạng! Giữ nguyên trạng thái cũ.");
             }
-        }
 
-        System.out.println("Không tìm thấy!");
+            System.out.println("✅ Sửa thành công!");
+        } else {
+            System.out.println("❌ Không tìm thấy!");
+        }
     }
 
     public void xoaNhaTro() {
-
         System.out.print("Nhập mã cần xóa: ");
-        String ma = sc.nextLine();
+        String ma = sc.nextLine().toLowerCase();
 
-        for (int i = 0; i < dsNhaTro.size(); i++) {
+        if (mapNhaTro.remove(ma) != null) {
+            System.out.println("✅ Xóa thành công!");
+        } else {
+            System.out.println("❌ Không tìm thấy!");
+        }
+    }
 
-            if (dsNhaTro.get(i).getMa().equalsIgnoreCase(ma)) {
+    public void hienThiPhongTrong() {
+        System.out.println("\n=== DANH SÁCH PHÒNG ĐANG TRỐNG ===");
+        boolean coPhong = false;
 
-                dsNhaTro.remove(i);
-                System.out.println("Xóa thành công!");
-                return;
+        for (NhaTro nt : mapNhaTro.values()) {
+            if (nt.getTrangThai() == Model.TrangThaiPhong.TRONG) {
+                nt.inThongTin();
+                coPhong = true;
             }
         }
 
-        System.out.println("Không tìm thấy!");
+        if (!coPhong) {
+            System.out.println("Hiện tại không có phòng nào trống!");
+        }
     }
 
+    // ================= CÁC HÀM KIỂM TRA ĐỊNH DẠNG =================
     private String nhapSoDienThoai() {
         String sdt;
         while (true) {
             sdt = sc.nextLine();
-
             if (sdt.matches("^0\\d{9}$")) {
                 return sdt;
             } else {
@@ -272,7 +272,6 @@ public class qlnt {
         String email;
         while (true) {
             email = sc.nextLine();
-
             if (email.matches("^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")) {
                 return email;
             } else {
@@ -285,31 +284,11 @@ public class qlnt {
         String gt;
         while (true) {
             gt = sc.nextLine();
-            // Kiểm tra xem chữ nhập vào có phải là "nam" hoặc "nữ" không (không phân biệt hoa thường)
             if (gt.equalsIgnoreCase("Nam") || gt.equalsIgnoreCase("Nữ")) {
-                // Tùy chọn: Chuẩn hóa chữ cái đầu luôn viết hoa (Nam/Nữ) cho đẹp
                 return gt.substring(0, 1).toUpperCase() + gt.substring(1).toLowerCase();
             } else {
                 System.out.print("❌ Giới tính không hợp lệ (Chỉ nhập Nam hoặc Nữ). Nhập lại giới tính: ");
             }
-        }
-    }
-
-    public void hienThiPhongTrong() {
-        System.out.println("\n=== DANH SÁCH PHÒNG ĐANG TRỐNG ===");
-        boolean coPhong = false;
-
-        // Nếu bạn dùng Map: thay dsNhaTro thành mapNhaTro.values()
-        for (NhaTro nt : dsNhaTro) {
-            // Đây là cách sử dụng Enum để kiểm tra (so sánh trực tiếp bằng ==)
-            if (nt.getTrangThai() == Model.TrangThaiPhong.TRONG) {
-                nt.inThongTin();
-                coPhong = true;
-            }
-        }
-
-        if (!coPhong) {
-            System.out.println("Hiện tại không có phòng nào trống!");
         }
     }
 }
